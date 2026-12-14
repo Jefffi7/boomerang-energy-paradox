@@ -1,0 +1,104 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─────────────────────────────────────────────────────────────
+   THEME: "The Overgrown Energy Lab" (bubbly edition)
+   A high-tech lab reclaimed by jungle. Neon HUD frames, gold
+   plaque titles, hexagon select tiles and chunky arcade buttons.
+   ───────────────────────────────────────────────────────────── */
+
+@layer base {
+  html {
+    color-scheme: dark;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-lab-950 font-sans text-slate-200 antialiased;
+    background-image:
+      radial-gradient(1100px 650px at 50% -12%, rgba(110, 231, 183, 0.22), transparent 62%),
+      radial-gradient(700px 500px at 0% 105%, rgba(34, 197, 94, 0.16), transparent 60%),
+      radial-gradient(700px 500px at 100% 105%, rgba(20, 184, 166, 0.16), transparent 60%),
+      linear-gradient(180deg, #0a2a23 0%, #061a16 45%, #03110e 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+  ::selection {
+    background: rgba(34, 230, 255, 0.35);
+  }
+  :focus-visible {
+    outline: 2px solid #22e6ff;
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* Bubbly "sticker" panels: soft, slightly uneven corners and a chunky drop. */
+  .glass {
+    @apply relative border-2 border-white/10 bg-[#0c2a24]/75 backdrop-blur-md;
+    border-radius: 30px 38px 32px 42px;
+    box-shadow:
+      inset 0 2px 0 rgba(255, 255, 255, 0.06),
+      0 7px 0 rgba(0, 0, 0, 0.28),
+      0 18px 34px -16px rgba(0, 0, 0, 0.7);
+  }
+  .glass-strong {
+    @apply relative border-2 border-[#7ee8c7]/45 bg-[#0e3029]/85 backdrop-blur-md;
+    border-radius: 40px 32px 44px 34px;
+    box-shadow:
+      inset 0 2px 0 rgba(255, 255, 255, 0.1),
+      0 0 0 6px rgba(126, 232, 199, 0.07),
+      0 8px 0 rgba(0, 0, 0, 0.3),
+      0 20px 40px -16px rgba(0, 0, 0, 0.7);
+  }
+  /* organic blob shape for icons and badges */
+  .blob {
+    border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%;
+  }
+  .blob-2 {
+    border-radius: 63% 37% 45% 55% / 55% 48% 52% 45%;
+  }
+
+  .label {
+    @apply font-mono text-[11px] uppercase tracking-[0.18em] text-slate-400;
+  }
+  .heading {
+    @apply font-display tracking-wide text-white;
+  }
+  .grid-bg {
+    background-image:
+      linear-gradient(rgba(34, 230, 255, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(34, 230, 255, 0.05) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+  .text-gradient {
+    @apply bg-gradient-to-r from-cyan-300 via-teal-300 to-lime-300 bg-clip-text text-transparent;
+  }
+  /* Gold plaque lettering, like a game title banner */
+  .text-gold {
+    @apply bg-gradient-to-b from-[#fff6c8] via-[#ffcc4d] to-[#e8791a] bg-clip-text text-transparent;
+    filter: drop-shadow(0 2px 0 #3a1c00) drop-shadow(0 0 10px rgba(255, 180, 60, 0.35));
+  }
+  .hex {
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+  }
+  .plaque {
+    border-radius: 9999px;
+  }
+  .nameplate {
+    @apply rounded-full border-2 border-white/10 bg-gradient-to-b from-lab-800/95 to-lab-950/95 px-2 py-1 text-center font-display text-xs uppercase tracking-wider text-slate-100;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.06),
+      0 3px 0 rgba(0, 0, 0, 0.35);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
