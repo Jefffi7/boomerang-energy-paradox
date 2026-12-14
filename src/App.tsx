@@ -9,6 +9,7 @@ import { useGame } from './context/GameContext';
 import { routeKey, useRoute, type Route } from './lib/router';
 import { EnergyArchive } from './pages/EnergyArchive';
 import { ExperimentScreen } from './pages/ExperimentScreen';
+import { QuestPlay } from './pages/QuestPlay';
 import { FinalResults } from './pages/FinalResults';
 import { GameDashboard } from './pages/GameDashboard';
 import { HowToPlay } from './pages/HowToPlay';
@@ -16,7 +17,7 @@ import { JudgeDemoMode } from './pages/JudgeDemoMode';
 import { LandingPage } from './pages/LandingPage';
 import { PlayerSetup } from './pages/PlayerSetup';
 
-const NEEDS_PLAYER: Route['name'][] = ['dashboard', 'lab', 'results'];
+const NEEDS_PLAYER: Route['name'][] = ['dashboard', 'lab', 'science', 'results'];
 
 export default function App() {
   const route = useRoute();
@@ -29,7 +30,8 @@ export default function App() {
       how: 'How to Play',
       archive: 'Energy Archive',
       results: 'Lab Report',
-      lab: 'Experiment',
+      lab: 'Quest',
+      science: 'Science Lab',
       demo: 'Judge Demo',
       setup: 'Player Setup',
     };
@@ -57,6 +59,9 @@ export default function App() {
         page = <FinalResults />;
         break;
       case 'lab':
+        page = <QuestPlay key={route.id} levelId={Math.min(Math.max(route.id, 1), 5)} />;
+        break;
+      case 'science':
         page = <ExperimentScreen key={route.id} levelId={Math.min(Math.max(route.id, 1), 5)} />;
         break;
       case 'demo':

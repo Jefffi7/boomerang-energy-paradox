@@ -261,10 +261,10 @@ export function ExperimentScreen({ levelId, mode = 'game' }: Props) {
     <div className={`mx-auto max-w-7xl px-4 sm:px-6 ${demo ? 'py-4' : 'py-6'}`}>
       {!demo && (
         <div className="mb-6">
-          <HudTitle title={exp.title} left={`Level ${exp.id}`} right={`${exp.difficulty}${progress.completed.includes(exp.id) ? ' · Replay' : ''}`} />
+          <HudTitle title={exp.title} left={`Level ${exp.id}`} right="Full science lab" />
           <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-            <Button size="sm" variant="secondary" onClick={() => navigate('dashboard')}>
-              <ArrowLeft size={14} /> Back
+            <Button size="sm" variant="secondary" onClick={() => navigate(`lab/${exp.id}`)}>
+              <ArrowLeft size={14} /> Back to quest
             </Button>
             <PhaseSteps phase={phase} />
           </div>

@@ -7,21 +7,25 @@ import { TOTAL_LEVELS } from '../data/experiments';
 import { WATTSON } from '../data/wattsonLines';
 import { navigate } from '../lib/router';
 
+const FUN_NAMES = ['Dr. Joule', 'Captain Watt', 'Professor Spark', 'Agent Kelvin', 'Ms. Newton', 'Volt Kid', 'Doc Entropy'];
+
 const AVATARS = ['🧑‍🔬', '👩‍🔬', '👨‍🔬', '🤖', '🦊', '🐱', '🦉', '🚀', '⚡', '🔭', '🧪', '🧠'];
 
 export function PlayerSetup() {
   const { progress, startNewGame, say } = useGame();
   const [name, setName] = useState(progress.player?.name ?? '');
+  const [funName] = useState(() => FUN_NAMES[Math.floor(Math.random() * FUN_NAMES.length)]);
   const [avatar, setAvatar] = useState(progress.player?.avatar ?? AVATARS[0]);
   const [confirm, setConfirm] = useState(false);
   const trimmed = name.trim();
-  const valid = trimmed.length >= 2 && trimmed.length <= 20;
+  const finalName = trimmed || funName;
+  const valid = trimmed.length === 0 || (trimmed.length >= 2 && trimmed.length <= 20);
   const hasSave = !!progress.player;
 
   const begin = () => {
-    startNewGame({ name: trimmed, avatar });
-    say(`Welcome, ${trimmed}! ${WATTSON.dashboardNew}`, 'happy');
-    navigate('dashboard');
+    startNewGame({ name: finalName, avatar });
+    say(`Welcome, ${finalName}! Let’s jump straight into your first mission.`, 'happy');
+    navigate('lab/1');
   };
 
   const onNew = () => {
@@ -32,7 +36,7 @@ export function PlayerSetup() {
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-10">
-      <SectionTitle kicker="Player 1" title="Scientist Select">
+      <SectionTitle kicker="Player 1" title="Who are you?">
         Your progress, score and achievements are saved on this device.
       </SectionTitle>
 
@@ -53,12 +57,12 @@ export function PlayerSetup() {
               maxLength={20}
               autoComplete="off"
               onChange={(e) => setName(e.target.value)}
-              placeholder="e.g. Dr. Joule"
+              placeholder={`${funName} (or type your own)`}
               className="w-full rounded-3xl border border-white/10 bg-lab-950/70 px-4 py-3 text-lg text-white placeholder:text-slate-600 focus:border-cyan-glow/60 focus:outline-none focus:ring-2 focus:ring-cyan-glow/30"
             />
-            <p className={`mt-1.5 text-xs ${valid || !name ? 'text-slate-500' : 'text-amber-300'}`}>2–20 characters.</p>
+            <p className={`mt-1.5 text-xs ${valid ? 'text-slate-500' : 'text-amber-300'}`}>Optional. Leave it empty to play as {funName}.</p>
 
-            <p className="label mb-3 mt-6">Choose your avatar</p>
+            <p className="label mb-3 mt-6">Pick your look</p>
             <div className="grid grid-cols-4 gap-2 sm:grid-cols-6 sm:gap-3">
               {AVATARS.map((a) => (
                 <HexTile key={a} color={avatar === a ? '#ffb547' : '#22e6ff'} selected={avatar === a} marker="P1" label={`Avatar ${a}`} onClick={() => setAvatar(a)}>
@@ -68,7 +72,7 @@ export function PlayerSetup() {
             </div>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Button type="submit" size="lg" disabled={!valid} className="flex-1">
-                <UserPlus size={18} /> {hasSave ? 'Start new game' : 'Enter the lab'}
+                <UserPlus size={18} /> {hasSave ? 'Start new game' : 'Start playing!'}
               </Button>
               {hasSave && (
                 <Button type="button" size="lg" variant="secondary" className="flex-1" onClick={() => navigate('dashboard')}>

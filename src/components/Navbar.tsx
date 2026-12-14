@@ -7,7 +7,7 @@ import { navigate, type Route } from '../lib/router';
 import { Boomerang } from './ui';
 
 const LINKS = [
-  { to: 'dashboard', label: 'Lab', icon: LayoutDashboard, match: ['dashboard', 'lab'] },
+  { to: 'dashboard', label: 'Play', icon: LayoutDashboard, match: ['dashboard', 'lab', 'science'] },
   { to: 'how', label: 'How to Play', icon: HelpCircle, match: ['how'] },
   { to: 'archive', label: 'Archive', icon: BookOpen, match: ['archive'] },
   { to: 'results', label: 'Report', icon: Trophy, match: ['results'] },

@@ -152,6 +152,8 @@ export interface GameProgress {
   results: Record<number, LevelRecord>;
   quiz: Record<number, { firstTryCorrect: number; total: number }>;
   attempts: Record<number, number>;
+  /** Best star rating (0–3) earned per level. */
+  stars: Record<number, number>;
   lastWattson: string;
   runs: number;
 }

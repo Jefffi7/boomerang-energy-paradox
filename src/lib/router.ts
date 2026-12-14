@@ -10,6 +10,7 @@ export type Route =
   | { name: 'archive' }
   | { name: 'results' }
   | { name: 'lab'; id: number }
+  | { name: 'science'; id: number }
   | { name: 'demo'; id: number };
 
 export function parseHash(hash: string): Route {
@@ -28,6 +29,8 @@ export function parseHash(hash: string): Route {
       return { name: 'results' };
     case 'lab':
       return { name: 'lab', id };
+    case 'science':
+      return { name: 'science', id };
     case 'demo':
       return { name: 'demo', id };
     default:

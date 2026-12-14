@@ -15,6 +15,7 @@ export const freshProgress = (): GameProgress => ({
   results: {},
   quiz: {},
   attempts: {},
+  stars: {},
   lastWattson: '',
   runs: 0,
 });

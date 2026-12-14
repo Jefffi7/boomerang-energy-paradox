@@ -32,6 +32,7 @@ interface GameApi {
   recordResult: (levelId: number, record: LevelRecord) => void;
   recordQuiz: (levelId: number, firstTryCorrect: number, total: number) => void;
   completeLevel: (levelId: number) => void;
+  recordStars: (levelId: number, stars: number) => void;
   unlockAchievement: (id: string) => void;
   newRun: () => void;
   resetAll: () => void;
@@ -163,6 +164,12 @@ export function GameProvider({ children }: { children: ReactNode }) {
     [update, award],
   );
 
+  const recordStars = useCallback(
+    (levelId: number, stars: number) =>
+      update((p) => ((p.stars?.[levelId] ?? 0) >= stars ? p : { ...p, stars: { ...p.stars, [levelId]: stars } })),
+    [update],
+  );
+
   const unlockAchievement = useCallback((id: string) => update((p) => p, [id]), [update]);
 
   const newRun = useCallback(() => {
@@ -209,6 +216,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
       recordResult,
       recordQuiz,
       completeLevel,
+      recordStars,
       unlockAchievement,
       newRun,
       resetAll,
@@ -217,7 +225,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
       toasts,
       dismissToast,
     }),
-    [log, pushLog, progress, wattson, say, startNewGame, updatePlayer, award, recordAttempt, recordResult, recordQuiz, completeLevel, unlockAchievement, newRun, resetAll, sound, toggleSound, toasts, dismissToast],
+    [log, pushLog, progress, wattson, say, startNewGame, updatePlayer, award, recordAttempt, recordResult, recordQuiz, completeLevel, recordStars, unlockAchievement, newRun, resetAll, sound, toggleSound, toasts, dismissToast],
   );
 
   return <Ctx.Provider value={api}>{children}</Ctx.Provider>;

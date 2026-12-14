@@ -10,12 +10,12 @@ import { runExperiment } from '../lib/energyEngine';
 import { navigate } from '../lib/router';
 
 const STEPS = [
-  { icon: Eye, title: 'Observe an energy conversion', text: 'Each experiment starts with something that already happened — e.g. a solar panel turned light into electricity.', wattson: 'First, look at what happened. Light went in, electricity came out.' },
-  { icon: BookOpen, title: 'Understand input and output', text: 'Note the original energy input and output. Your goal is to get back the ORIGINAL form of energy.', wattson: 'We have 100 J of electrical energy. We want light back.' },
-  { icon: MousePointerClick, title: 'Choose a comeback tool & predict', text: 'Pick the device you think can recover the original form, then predict how many joules will come back. (Pressing UNDO with no tool? Try it — time won’t rewind.)', wattson: 'An LED takes electrical energy in. I predict… a lot of light. Not all of it.' },
-  { icon: Play, title: 'Hold the UNDO button', text: 'The UNDO button is the hero of the lab. Hold it (or press Ctrl+Z) and watch the rewind timeline and energy flow. Line thickness shows joules.', wattson: 'Rewinding! Watch the particles: yellow is light, orange is heat.' },
-  { icon: BarChart3, title: 'See how far back you got', text: 'The rewind timeline and Comeback Meter show how much came back, how much spread into the surroundings, and how close your prediction was.', wattson: '80 J of light, 20 J of heat. We got 80% of the way back. Every joule accounted for!' },
-  { icon: Search, title: 'Learn why', text: 'Tap the dotted science words to learn them, track down where the missing energy went, and pass a short knowledge check to earn Recovery Points.', wattson: 'Energy was conserved — but we did not get it ALL back as light. Interesting...' },
+  { icon: Eye, title: 'Make it happen', text: 'Each level starts with a tiny story. Tap “Make it happen” and watch the energy change, e.g. a solar panel turning light into electricity.', wattson: 'First, look at what happened. Light went in, electricity came out.' },
+  { icon: BookOpen, title: 'Your mission', text: 'Get the ORIGINAL energy back. Three ⭐ goals are shown at the start of every level.', wattson: 'We have 100 J of electrical energy. We want light back.' },
+  { icon: MousePointerClick, title: 'Pick a tool & guess', text: 'Tap the tool you think can bring it back, then make a quick guess: all of it, most, half, or not much?', wattson: 'An LED takes electrical energy in. I predict… a lot of light. Not all of it.' },
+  { icon: Play, title: 'Hold the UNDO button', text: 'The UNDO button is the hero of the game. Hold it until the ring fills (or press Ctrl+Z) and send the boomerang flying.', wattson: 'Rewinding! Watch the particles: yellow is light, orange is heat.' },
+  { icon: BarChart3, title: 'See what came back', text: 'Watch how many joules return, and where the rest escaped to. Nothing is ever destroyed!', wattson: '80 J of light, 20 J of heat. We got 80% of the way back. Every joule accounted for!' },
+  { icon: Search, title: 'Answer 2 quick questions', text: 'Tap an answer to find out where the missing energy went, then win your stars. Curious? The 🔬 button opens the full science lab.', wattson: 'Energy was conserved — but we did not get it ALL back as light. Interesting...' },
 ];
 
 export function HowToPlay() {
